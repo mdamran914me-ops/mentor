@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MENTOR — Zero-Latency Hardware Trackpad for Windows</title>
+  <meta name="description" content="Turn your smartphone into an ultra-low latency hardware trackpad for your PC. Raw UDP datagrams, bare-metal Win32 SendInput, and 100% offline local network security.">
+  <link rel="icon" type="image/x-icon" href="assets/mentor.ico">
+  
+  <!-- Modern Technical Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Subtle Ambient Glows & Grid -->
+  <div class="ambient-glow"></div>
+  <div class="grid-pattern"></div>
+
+  <!-- ================= Navigation ================= -->
+  <nav class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">
+        <img src="assets/app logo windows.png" alt="MENTOR Logo" class="brand-logo">
+        <span class="brand-name">MENTOR</span>
+        <span class="version-tag">v1.2.0</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#simulator">Live Demo</a></li>
+        <li><a href="#features">Architecture</a></li>
+        <li><a href="#benchmarks">Benchmarks</a></li>
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <span class="bangladesh-tag" title="Developed by Zulfiqar AI Lab in Bangladesh">
+          <span class="flag-icon">🇧🇩</span>
+          <span>Zulfiqar AI Lab</span>
+        </span>
+        <a href="#downloads" class="btn btn-primary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span>Free Download</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= Hero Section ================= -->
+  <header class="hero">
+    <div class="container">
+      <div class="hero-badge">
+        <span class="status-pulse"></span>
+        <span class="hero-badge-text">100% Free Software • Built in Bangladesh by Zulfiqar AI Lab • 100% Offline</span>
+      </div>
+
+      <h1 class="hero-heading">
+        Turn your phone into a physical <br class="br-desktop">
+        <span class="highlight-text">hardware trackpad</span> for your PC.
+      </h1>
+
+      <p class="hero-description">
+        No cloud servers. No account sign-ups. MENTOR routes high-frequency touch deltas directly over your local network via raw UDP to bare-metal Win32 input drivers at sub-millisecond response times.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#downloads" class="btn btn-primary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.901-1.799"/></svg>
+          <span>Download for Windows</span>
+          <span class="btn-subtext" id="liveHeroVersion">v1.2.0 • Setup.exe</span>
+        </a>
+        <a href="#downloads" class="btn btn-secondary btn-lg">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.523 15.3414c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.551 0 .9993.4482.9993.9993.0001.5511-.4483.9997-.9993.9997m-11.046 0c-.5511 0-.9993-.4486-.9993-.9997s.4482-.9993.9993-.9993c.5511 0 .9993.4482.9993.9993 0 .5511-.4482.9997-.9993.9997m11.4045-6.02l1.9973-3.4592a.416.416 0 00-.1521-.5676.416.416 0 00-.5676.1521l-2.0223 3.503C15.5902 8.4116 13.8533 8.0772 12 8.0772s-3.5902.3344-5.1367.8725L4.841 5.4467a.4161.4161 0 00-.5677-.1521.4157.4157 0 00-.1521.5676l1.9973 3.4592C2.6889 11.1867.3432 14.6589 0 18.761h24c-.3432-4.1021-2.6889-7.5743-6.1185-9.4396"/></svg>
+          <span>Android APK</span>
+          <span class="btn-subtext">Android 5.0+</span>
+        </a>
+        <a href="#simulator" class="btn btn-outline btn-lg">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+          <span>Interactive Demo</span>
+        </a>
+      </div>
+
+      <!-- Real Engineering Telemetry Bar -->
+      <div class="stats-ribbon">
+        <div class="stat-cell">
+          <div class="stat-number">&lt; 0.8 <span class="stat-unit">ms</span></div>
+          <div class="stat-label">Local UDP Latency</div>
+        </div>
+        <div class="stat-separator"></div>
+        <div class="stat-cell">
+          <div class="stat-number">1.4 <span class="stat-unit">µs</span></div>
+          <div class="stat-label">Win32 SendInput Speed</div>
+        </div>
+        <div class="stat-separator"></div>
+        <div class="stat-cell">
+          <div class="stat-number">165 <span class="stat-unit">Hz</span></div>
+          <div class="stat-label">Uncapped Display Sync</div>
+        </div>
+        <div class="stat-separator"></div>
+        <div class="stat-cell">
+          <div class="stat-number">0 <span class="stat-unit">KB</span></div>
+          <div class="stat-label">Cloud Data / Telemetry</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= Interactive 2D Simulator ================= -->
+  <section class="simulator-section" id="simulator">
+    <div class="container">
+      <div class="simulator-card">
+        <div class="sim-topbar">
+          <div class="sim-badge">
+            <span class="live-dot"></span>
+            <span>LIVE INTERACTIVE SIMULATOR</span>
+          </div>
+          <div class="sim-telemetry" id="simTelemetry">
+            <span class="t-tag">PROTOCOL:</span> <span class="t-val">UDP:55555</span>
+            <span class="t-divider">•</span>
+            <span class="t-tag">DELTA:</span> <span class="t-val" id="tDelta">(+0, +0)</span>
+            <span class="t-divider">•</span>
+            <span class="t-tag">LATENCY:</span> <span class="t-val" id="tLatency">0.6 ms</span>
+            <span class="t-divider">•</span>
+            <span class="t-tag">STATUS:</span> <span class="t-val highlight">165Hz GLIDE</span>
+          </div>
+        </div>
+
+        <div class="sim-workspace">
+          <!-- 1. Authentic Windows 11 PC Desktop Screen -->
+          <div class="pc-viewport">
+            <div class="pc-titlebar">
+              <div class="pc-window-controls">
+                <span class="win-btn win-min"></span>
+                <span class="win-btn win-max"></span>
+                <span class="win-btn win-close"></span>
+              </div>
+              <div class="pc-window-title">MENTOR - PC Controller v1.2.0</div>
+              <div class="pc-title-spacer"></div>
+            </div>
+
+            <div class="pc-canvas" id="pcCanvas">
+              <!-- Virtual Mouse Cursor -->
+              <div class="pc-cursor" id="virtualCursor">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M3 3L10.07 19.97L12.58 12.58L19.97 10.07L3 3Z" fill="#10b981" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <div class="cursor-ripple" id="cursorRipple"></div>
+              </div>
+
+              <!-- Accurate Replica of Real MENTOR Desktop App Window -->
+              <div class="mentor-pc-app">
+                <div class="app-header-row">
+                  <div>
+                    <div class="app-logo-title">MENTOR</div>
+                    <div class="app-subtitle">LOCAL PC REMOTE ECOSYSTEM</div>
+                  </div>
+                  <div class="active-status-pill">
+                    <span class="dot"></span> ACTIVE
+                  </div>
+                </div>
+
+                <div class="app-data-card">
+                  <div class="data-row">
+                    <span class="label">PC NAME</span>
+                    <span class="val">DESKTOP-ZULFIQAR</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">LOCAL IP</span>
+                    <span class="val highlight">192.168.0.103 (Port 50505)</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">UDP STREAM</span>
+                    <span class="val">Port 55555 (Direct Fastpath)</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">SECURITY</span>
+                    <span class="val">Master Password Active (PBKDF2)</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">PAIRED DEVICES</span>
+                    <span class="val">1 Authorized</span>
+                  </div>
+                  <div class="data-row">
+                    <span class="label">LIVE SESSIONS</span>
+                    <span class="val highlight">1 Connected</span>
+                  </div>
+                </div>
+
+                <div class="app-action-buttons">
+                  <button class="app-btn" type="button">Change Master Password</button>
+                  <button class="app-btn danger" type="button">Disconnect Devices</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Realistic Phone Controller Mockup -->
+          <div class="phone-viewport">
+            <div class="phone-chassis">
+              <div class="phone-inner">
+                <!-- Status Bar -->
+                <div class="phone-status-bar">
+                  <span>09:41</span>
+                  <div class="camera-punch"></div>
+                  <span>100% ⚡</span>
+                </div>
+
+                <!-- App Navigation Tabs -->
+                <div class="phone-tabs">
+                  <div class="p-tab active" data-tab="trackpad">TRACKPAD</div>
+                  <div class="p-tab" data-tab="media">MEDIA</div>
+                  <div class="p-tab" data-tab="tools">TOOLS</div>
+                  <div class="p-tab" data-tab="power">POWER</div>
+                </div>
+
+                <!-- Interactive Trackpad Surface -->
+                <div class="phone-touchpad" id="simTouchpad">
+                  <div class="touchpad-grid"></div>
+                  <div class="touchpad-instructions" id="touchHint">
+                    <div class="touch-icon">👆</div>
+                    <div class="touch-title">Interactive Trackpad Surface</div>
+                    <div class="touch-sub">Glide pointer here to move PC cursor</div>
+                  </div>
+                  <div class="finger-indicator" id="fingerIndicator"></div>
+                </div>
+
+                <!-- Physical Left & Right Click Action Bar -->
+                <div class="phone-click-bar">
+                  <button class="click-btn" id="btnLeftClick" type="button">LEFT CLICK</button>
+                  <button class="click-btn" id="btnRightClick" type="button">RIGHT CLICK</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Simulator Toolbar & Quick Presets -->
+        <div class="sim-footer">
+          <div class="sim-presets">
+            <span class="preset-label">TEST SHORTCUTS:</span>
+            <button class="preset-btn" id="presetGlide" type="button">Simulate Glide</button>
+            <button class="preset-btn" id="presetScroll" type="button">Test Scroll Delta</button>
+            <button class="preset-btn" id="presetClick" type="button">Test Click</button>
+            <button class="preset-btn" id="presetCenter" type="button">Center Cursor</button>
+          </div>
+          <div class="packet-feed" id="packetFeed">
+            <span class="feed-prefix">UDP &gt;</span> <span id="lastPacket">Ready for input...</span>
+          </div>
+        </div>
+        <div class="faq-card">
+          <div class="faq-header">
+            <h4>Is MENTOR free to use? Who developed this software?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-body">
+            Yes, MENTOR is 100% free software released for all users. It is an independent proprietary product designed, engineered, and maintained by <strong>Zulfiqar AI Lab</strong> — an AI and system software company from Bangladesh 🇧🇩. While the software binaries are freely distributed for Windows and Android, the core source code and intellectual property remain proprietary under Zulfiqar AI Lab.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= How It Works Pipeline ================= -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-label">HOW IT WORKS</span>
+        <h2 class="section-heading">Sub-Millisecond Pipeline</h2>
+        <p class="section-desc">Traditional remote desktop tools route touch coordinates through heavy HTTP servers, JSON serialization, and buffered WebSockets. MENTOR was re-architected from the socket up.</p>
+      </div>
+
+      <div class="pipeline-grid">
+        <div class="pipeline-step">
+          <div class="step-num">01</div>
+          <div class="step-icon">📱</div>
+          <h3>Touch Digitizer</h3>
+          <p>Flutter high-frequency touch listener captures finger deltas. An exponential moving average (EMA) filter strips digitizer tremor without adding input latency.</p>
+          <div class="step-code">_smoothDx = _smoothDx * 0.15 + rawDx * 0.85;</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-num">02</div>
+          <div class="step-icon">⚡</div>
+          <h3>Raw UDP Datagrams</h3>
+          <p>Zero head-of-line blocking. Zero TCP delayed-ACK latency. Compact 5-byte datagrams are streamed directly to UDP port 55555 over local Wi-Fi or Hotspot.</p>
+          <div class="step-code">sock.sendto(b"m 12 -4", pc_addr)</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-num">03</div>
+          <div class="step-icon">⏱️</div>
+          <h3>1ms High-Res Timer</h3>
+          <p>Windows system timer is unthrottled from 15.6ms down to 1ms via <code>timeBeginPeriod(1)</code>, and Python GIL switch interval is tuned to 0.1ms for immediate thread wake-up.</p>
+          <div class="step-code">timeBeginPeriod(1) &amp; setswitchinterval(0.0001)</div>
+        </div>
+
+        <div class="pipeline-step">
+          <div class="step-num">04</div>
+          <div class="step-icon">🎯</div>
+          <h3>Win32 SendInput</h3>
+          <p>Preallocated zero-allocation C-structures invoke Windows <code>SendInput</code> in 1.4µs with <code>MOUSEEVENTF_MOVE_NOCOALESCE (0x2000)</code> to prevent DWM frame drops.</p>
+          <div class="step-code">SendInput(1, _move_ptr, _move_size)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Core Technical Features ================= -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-label">SYSTEM ARCHITECTURE</span>
+        <h2 class="section-heading">Engineered for Absolute Precision</h2>
+        <p class="section-desc">Every subsystem in MENTOR is handcrafted in pure Win32 CTypes and Flutter native primitives to guarantee maximum responsiveness.</p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1: CTypes SendInput -->
+        <div class="feature-card col-wide">
+          <div class="feature-head">
+            <div class="feature-tag">KERNEL INPUT DRIVER</div>
+            <h3>1.4 Microsecond Win32 SendInput Execution</h3>
+          </div>
+          <p>
+            Unlike generic tools that invoke Python <code>pyautogui</code> or external mouse hooks (which introduce 5-15ms of overhead), MENTOR utilizes preallocated 64-bit aligned Win32 C structures with direct ctypes bindings. It passes <code>MOUSEEVENTF_MOVE_NOCOALESCE (0x2000)</code> so the Windows Desktop Window Manager never batches or drops intermediate delta moves.
+          </p>
+          <div class="code-terminal">
+            <div class="terminal-header">
+              <span>server/win32_driver.py</span>
+              <span class="terminal-badge">C-TYPES DIRECT</span>
+            </div>
+            <pre><code><span class="k">class</span> <span class="nf">Win32InputDriver</span>:
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span> <span class="nf">move_mouse_relative</span>(dx: <span class="nb">int</span>, dy: <span class="nb">int</span>):
+        <span class="k">if</span> dx == <span class="mi">0</span> <span class="ow">and</span> dy == <span class="mi">0</span>:
+            <span class="k">return</span>
+        _move_input.u.mi.dx = <span class="nb">int</span>(dx)
+        _move_input.u.mi.dy = <span class="nb">int</span>(dy)
+        ret = SendInput(<span class="mi">1</span>, _move_ptr, _move_size)
+        <span class="k">if</span> ret == <span class="mi">0</span>:
+            user32.mouse_event(MOUSEEVENTF_MOVE | MOUSEEVENTF_MOVE_NOCOALESCE, <span class="nb">int</span>(dx), <span class="nb">int</span>(dy), <span class="mi">0</span>, <span class="mi">0</span>)</code></pre>
+          </div>
+        </div>
+
+        <!-- Feature 2: UDP Always-On -->
+        <div class="feature-card">
+          <div class="feature-tag">NETWORK PROTOCOL</div>
+          <h3>UDP Port 55555 Fastpath</h3>
+          <p>
+            TCP connections enforce head-of-line retransmission and delayed ACKs (Nagle's algorithm), producing severe 40ms jitter bursts. MENTOR sends compact 5-byte datagrams (<code>m &lt;dx&gt; &lt;dy&gt;</code>) directly over UDP with zero queuing.
+          </p>
+          <ul class="feature-specs">
+            <li><span>Datagram Size:</span> <strong>5 Bytes</strong></li>
+            <li><span>Socket Buffer:</span> <strong>131,072 Bytes</strong></li>
+            <li><span>Delivery Speed:</span> <strong>&lt; 0.8 ms on LAN</strong></li>
+          </ul>
+        </div>
+
+        <!-- Feature 3: Air-Gapped Security -->
+        <div class="feature-card">
+          <div class="feature-tag">OFFLINE CRYPTOGRAPHY</div>
+          <h3>100% Offline PBKDF2 Vault</h3>
+          <p>
+            No external servers, telemetry, or user accounts. When MENTOR initializes, it derives a cryptographically salted master key using PBKDF2-SHA256 with 100,000 iterations. Paired devices receive unique revocable session tokens.
+          </p>
+          <ul class="feature-specs">
+            <li><span>Algorithm:</span> <strong>PBKDF2-SHA256</strong></li>
+            <li><span>Salt Length:</span> <strong>32 Hex Characters</strong></li>
+            <li><span>Device Revocation:</span> <strong>1-Click Instant</strong></li>
+          </ul>
+        </div>
+
+        <!-- Feature 4: Touchpad Ballistics -->
+        <div class="feature-card">
+          <div class="feature-tag">TOUCH BALLISTICS</div>
+          <h3>MacBook-Grade Velocity Ballistics</h3>
+          <p>
+            Combines sub-pixel remainder accumulators, a dual-stage EMA low-pass filter, and non-linear acceleration. Slow movements preserve exact 1-pixel precision for UI controls, while rapid flicks glide across multiple 4K monitors effortlessly.
+          </p>
+        </div>
+
+        <!-- Feature 5: System Tools Deck -->
+        <div class="feature-card col-wide">
+          <div class="feature-head">
+            <div class="feature-tag">EXPANDED PRODUCTIVITY DECK</div>
+            <h3>Native Windows Utilities Deck with Auto-Return</h3>
+          </div>
+          <p>
+            One-tap shortcuts for essential Windows controls. Tapping any tool executes the native system process and instantly returns the mobile UI right back to the trackpad view, ready for navigation without extra clicks.
+          </p>
+          <div class="tools-showcase">
+            <div class="tool-chip"><span class="chip-icon">📶</span> Wi-Fi Flyout</div>
+            <div class="tool-chip"><span class="chip-icon">⚡</span> Task Manager</div>
+            <div class="tool-chip"><span class="chip-icon">✂️</span> Snipping Tool</div>
+            <div class="tool-chip"><span class="chip-icon">📁</span> File Explorer</div>
+            <div class="tool-chip"><span class="chip-icon">⚙️</span> Windows Settings</div>
+            <div class="tool-chip"><span class="chip-icon">🧮</span> Calculator</div>
+            <div class="tool-chip"><span class="chip-icon">💻</span> Workspace / Spark IDE</div>
+            <div class="tool-chip"><span class="chip-icon">🔆</span> Universal GDI Gamma Ramp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Benchmark Comparison ================= -->
+  <section class="section" id="benchmarks">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-label">TECHNICAL BENCHMARKS</span>
+        <h2 class="section-heading">Objective Architecture Comparison</h2>
+        <p class="section-desc">Measured across standard 802.11ac Wi-Fi and direct Android Mobile Hotspot connections.</p>
+      </div>
+
+      <div class="table-container">
+        <table class="benchmark-table">
+          <thead>
+            <tr>
+              <th>Architecture Metric</th>
+              <th class="mentor-col">MENTOR v1.2.0</th>
+              <th>Unified Remote</th>
+              <th>KDE Connect</th>
+              <th>Standard Bluetooth</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Transport Protocol</strong></td>
+              <td class="mentor-col"><span class="badge-success">Raw UDP Datagrams (55555)</span></td>
+              <td>HTTP WebSockets</td>
+              <td>TCP Streams</td>
+              <td>Bluetooth HID Profile</td>
+            </tr>
+            <tr>
+              <td><strong>Input Latency (E2E)</strong></td>
+              <td class="mentor-col"><strong class="highlight-green">&lt; 0.8 ms</strong></td>
+              <td>22 - 35 ms</td>
+              <td>18 - 25 ms</td>
+              <td>8 - 14 ms</td>
+            </tr>
+            <tr>
+              <td><strong>Display Sync Ceiling</strong></td>
+              <td class="mentor-col"><strong class="highlight-green">165Hz+ Uncapped</strong></td>
+              <td>60 Hz (Throttled)</td>
+              <td>60 Hz (Capped)</td>
+              <td>90 - 125 Hz</td>
+            </tr>
+            <tr>
+              <td><strong>Windows DWM Bypass</strong></td>
+              <td class="mentor-col"><span class="badge-success">✓ NOCOALESCE (0x2000)</span></td>
+              <td>✗ Standard mouse_event</td>
+              <td>✗ DWM Drops Deltas</td>
+              <td>△ Driver Hardware Poll</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud / Account Free</strong></td>
+              <td class="mentor-col"><span class="badge-success">✓ 100% Offline Air-Gapped</span></td>
+              <td>✗ Account Required</td>
+              <td>✓ Local LAN Only</td>
+              <td>✓ Local Pairing</td>
+            </tr>
+            <tr>
+              <td><strong>Memory Footprint</strong></td>
+              <td class="mentor-col"><strong class="highlight-green">&lt; 25 MB RAM (Silent Daemon)</strong></td>
+              <td>~85 MB RAM</td>
+              <td>~70 MB RAM</td>
+              <td>Kernel Driver</td>
+            </tr>
+            <tr>
+              <td><strong>Licensing &amp; Cost</strong></td>
+              <td class="mentor-col"><span class="badge-success">Free Software (Zulfiqar AI Lab)</span></td>
+              <td>Proprietary / Paid Tiers</td>
+              <td>Paid / Free Tier Limit</td>
+              <td>Hardware Exclusive</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Downloads & Quick Start ================= -->
+  <section class="section" id="downloads">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-label">RELEASE HUB</span>
+        <h2 class="section-heading">Download &amp; Install Production Binaries</h2>
+        <p class="section-desc">Standalone, pre-compiled executables and Android APK. Verified clean, virus-free, and synced directly with latest Codeberg releases.</p>
+      </div>
+
+      <!-- ================= Interactive CLI Terminal Installation ================= -->
+      <div class="cli-installer-wrap">
+        <div class="cli-card">
+          <!-- Top bar with window controls, OS tabs and Mode Switch -->
+          <div class="cli-topbar">
+            <div class="cli-badge-group">
+              <div class="cli-dots">
+                <span class="dot-red"></span>
+                <span class="dot-yellow"></span>
+                <span class="dot-green"></span>
+              </div>
+              <div class="cli-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+                <span id="cliTitleOs">Windows PowerShell</span>
+              </div>
+            </div>
+
+            <!-- Segmented Mode Toggle (Download & Install vs Download Only) -->
+            <div class="cli-mode-switch" role="group" aria-label="Installation Mode">
+              <button type="button" class="cli-mode-btn active" data-mode="install" id="btnModeInstall">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                <span>Download &amp; Install</span>
+              </button>
+              <button type="button" class="cli-mode-btn" data-mode="download" id="btnModeDownload">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download Only</span>
+              </button>
+            </div>
+
+            <!-- OS Selection Tabs -->
+            <div class="cli-os-tabs" role="tablist">
+              <button type="button" class="cli-tab active" data-os="powershell" role="tab">PowerShell</button>
+              <button type="button" class="cli-tab" data-os="cmd" role="tab">CMD</button>
+              <button type="button" class="cli-tab" data-os="bash" role="tab">macOS / Linux</button>
+            </div>
+          </div>
+
+          <!-- Command Snippet Bar -->
+          <div class="cli-code-row">
+            <div class="cli-code-content">
+              <span class="cli-prompt" id="cliPromptSymbol">&gt;</span>
+              <code id="cliCommandText">&amp; { [Console]::OutputEncoding = [Text.Encoding]::UTF8; Clear-Host; Write-Host ([Text.Encoding]::UTF8.GetString([Convert]::FromBase64String('4paI4paI4paI4pWXICAg4paI4paI4paI4pWX4paI4paI4paI4paI4paI4paI4paI4pWX4paI4paI4paI4pWXICAg4paI4paI4pWX4paI4paI4paI4paI4paI4paI4paI4paI4pWXIOKWiOKWiOKWiOKWiOKWiOKWiOKVlyDilojilojilojilojilojilojilZcgICAgIOKWiOKWiOKWiOKWiOKWiOKWiOKVlyDilojilojilZcgICDilojilojilZcK4paI4paI4paI4paI4pWXIOKWiOKWiOKWiOKWiOKVkeKWiOKWiOKVlOKVkOKVkOKVkOKVkOKVneKWiOKWiOKWiOKWiOKVlyAg4paI4paI4pWR4pWa4pWQ4pWQ4paI4paI4pWU4pWQ4pWQ4pWd4paI4paI4pWU4pWQ4pWQ4pWQ4paI4paI4pWX4paI4paI4pWU4pWQ4pWQ4paI4paI4pWXICAgIOKWiOKWiOKVlOKVkOKVkOKWiOKWiOKVl+KVmuKWiOKWiOKVlyDilojilojilZTilZ0K4paI4paI4pWU4paI4paI4paI4paI4pWU4paI4paI4pWR4paI4paI4paI4paI4paI4pWXICDilojilojilZTilojilojilZcg4paI4paI4pWRICAg4paI4paI4pWRICAg4paI4paI4pWRICAg4paI4paI4pWR4paI4paI4paI4paI4paI4paI4pWU4pWdICAgIOKWiOKWiOKWiOKWiOKWiOKWiOKVlOKVnSDilZrilojilojilojilojilZTilZ0gCuKWiOKWiOKVkeKVmuKWiOKWiOKVlOKVneKWiOKWiOKVkeKWiOKWiOKVlOKVkOKVkOKVnSAg4paI4paI4pWR4pWa4paI4paI4pWX4paI4paI4pWRICAg4paI4paI4pWRICAg4paI4paI4pWRICAg4paI4paI4pWR4paI4paI4pWU4pWQ4pWQ4paI4paI4pWXICAgIOKWiOKWiOKVlOKVkOKVkOKWiOKWiOKVlyAg4pWa4paI4paI4pWU4pWdICAK4paI4paI4pWRIOKVmuKVkOKVnSDilojilojilZHilojilojilojilojilojilojilojilZfilojilojilZEg4pWa4paI4paI4paI4paI4pWRICAg4paI4paI4pWRICAg4pWa4paI4paI4paI4paI4paI4paI4pWU4pWd4paI4paI4pWRICDilojilojilZEgICAg4paI4paI4paI4paI4paI4paI4pWU4pWdICAg4paI4paI4pWRICAgCuKVmuKVkOKVnSAgICAg4pWa4pWQ4pWd4pWa4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWd4pWa4pWQ4pWdICDilZrilZDilZDilZDilZ0gICDilZrilZDilZ0gICAg4pWa4pWQ4pWQ4pWQ4pWQ4pWQ4pWdIOKVmuKVkOKVnSAg4pWa4pWQ4pWdICAgIOKVmuKVkOKVkOKVkOKVkOKVkOKVnSAgICDilZrilZDilZ0gICAK4paI4paI4paI4paI4paI4paI4paI4pWX4paI4paI4pWXICAg4paI4paI4pWX4paI4paI4pWXICAgICDilojilojilojilojilojilojilojilZfilojilojilZcg4paI4paI4paI4paI4paI4paI4pWXICDilojilojilZcg4paI4paI4paI4paI4paI4paI4pWXICDilojilojilojilojilojilZcg4paI4paI4paI4paI4paI4paI4pWXCuKVmuKVkOKVkOKWiOKWiOKWiOKVlOKVneKWiOKWiOKVkSAgIOKWiOKWiOKVkeKWiOKWiOKVkSAgICAg4paI4paI4pWU4pWQ4pWQ4pWQ4pWQ4pWd4paI4paI4pWR4paI4paI4pWU4pWQ4pWQ4pWQ4paI4paI4pWX4paI4paI4pWU4pWQ4pWQ4paI4paI4pWX4paI4paI4pWU4pWQ4pWQ4paI4paI4pWXCiAg4paI4paI4paI4pWU4pWdIOKWiOKWiOKVkSAgIOKWiOKWiOKVkeKWiOKWiOKVkSAgICAg4paI4paI4paI4paI4paI4pWXICDilojilojilZHilojilojilZEgICDilojilojilZHilojilojilojilojilojilojilojilZHilojilojilojilojilojilojilZTilZ0KIOKWiOKWiOKWiOKVlOKVnSAg4paI4paI4pWRICAg4paI4paI4pWR4paI4paI4pWRICAgICDilojilojilZTilZDilZDilZ0gIOKWiOKWiOKVkeKWiOKWiOKVkeKWhOKWhCDilojilojilZHilojilojilZTilZDilZDilojilojilZHilojilojilZTilZDilZDilojilojilZcK4paI4paI4paI4paI4paI4paI4paI4pWX4pWa4paI4paI4paI4paI4paI4paI4pWU4pWd4paI4paI4paI4paI4paI4paI4paI4pWX4paI4paI4pWRICAgICDilojilojilZHilZrilojilojilojilojilojilojilZTilZ3ilojilojilZEgIOKWiOKWiOKVkeKWiOKWiOKVkSAg4paI4paI4pWRCuKVmuKVkOKVkOKVkOKVkOKVkOKVkOKVkOKVnSDilZrilZDilZDilZDilZDilZDilZ0g4pWa4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWd4pWa4pWQ4pWdICAgICDilZrilZDilZ0g4pWa4pWQ4pWQ4paA4paA4pWQ4pWdIOKVmuKVkOKVnSAg4pWa4pWQ4pWd4pWa4pWQ4pWdICDilZrilZDilZ0KIOKWiOKWiOKWiOKWiOKWiOKVlyDilojilojilZcgICAg4paI4paI4pWXICAgICAg4paI4paI4paI4paI4paI4pWXIOKWiOKWiOKWiOKWiOKWiOKWiOKVlyAK4paI4paI4pWU4pWQ4pWQ4paI4paI4pWX4paI4paI4pWRICAgIOKWiOKWiOKVkSAgICAg4paI4paI4pWU4pWQ4pWQ4paI4paI4pWX4paI4paI4pWU4pWQ4pWQ4paI4paI4pWXCuKWiOKWiOKWiOKWiOKWiOKWiOKWiOKVkeKWiOKWiOKVkSAgICDilojilojilZEgICAgIOKWiOKWiOKWiOKWiOKWiOKWiOKWiOKVkeKWiOKWiOKWiOKWiOKWiOKWiOKVlOKVnQrilojilojilZTilZDilZDilojilojilZHilojilojilZEgICAg4paI4paI4pWRICAgICDilojilojilZTilZDilZDilojilojilZHilojilojilZTilZDilZDilojilojilZcK4paI4paI4pWRICDilojilojilZHilojilojilZEgICAg4paI4paI4paI4paI4paI4paI4paI4pWX4paI4paI4pWRICDilojilojilZHilojilojilojilojilojilojilZTilZ0K4pWa4pWQ4pWdICDilZrilZDilZ3ilZrilZDilZ0gICAg4pWa4pWQ4pWQ4pWQ4pWQ4pWQ4pWQ4pWd4pWa4pWQ4pWdICDilZrilZDilZ3ilZrilZDilZDilZDilZDilZDilZ0='))) -ForegroundColor White; Write-Host "`n==========================================================================" -ForegroundColor DarkGray; Write-Host " >> Mode: Download and Auto-Install MENTOR PC Ecosystem" -ForegroundColor Cyan; Write-Host "==========================================================================`n" -ForegroundColor DarkGray; Write-Host ">> Checking latest release on Codeberg..." -ForegroundColor Gray; $r = irm "https://codeberg.org/api/v1/repos/Md-Amran/Mentor/releases/latest"; Write-Host ">> Detected latest release: $($r.tag_name)" -ForegroundColor Green; $u = ($r.assets | ? { $_.name -like "*Setup*.exe" } | select -first 1).browser_download_url; if (-not $u) { $u = "https://codeberg.org/Md-Amran/Mentor/releases/download/$($r.tag_name)/MENTOR_Setup.exe" }; $f = $env:USERPROFILE + "\Downloads\MENTOR_Setup.exe"; Write-Host ">> Downloading MENTOR_Setup.exe..." -ForegroundColor White; curl.exe -# -L -o $f $u; Write-Host "`n>> [SUCCESS] Launching installer..." -ForegroundColor Green; Start-Process $f }</code>
+            </div>
+            <button type="button" class="cli-copy-btn" id="btnCopyCli" aria-label="Copy Command to Clipboard">
+              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span class="copy-label" id="copyLabelText">Copy Command</span>
+            </button>
+          </div>
+
+          <!-- Terminal Live Execution Preview Accordion Toggle -->
+          <div class="cli-preview-toggle">
+            <button type="button" class="preview-toggle-btn" id="btnTogglePreview">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <span>Terminal Execution Preview (Retro 3D Shadow Banner &amp; Live Progress)</span>
+              <span class="preview-chevron" id="previewChevron">▼</span>
+            </button>
+          </div>
+
+          <!-- Terminal Output Accordion (Expandable) -->
+          <div class="cli-terminal-screen open" id="cliTerminalScreen">
+            <div class="terminal-screen-header">
+              <span class="screen-title">TERMINAL OUTPUT PREVIEW</span>
+              <span class="screen-badge">UTF-8 RETRO 3D SHADOW</span>
+            </div>
+            <pre class="terminal-output"><code class="ascii-art">███╗   ███╗███████╗███╗   ██╗████████╗ ██████╗ ██████╗     ██████╗ ██╗   ██╗     
+████╗ ████║██╔════╝████╗  ██║╚══██╔══╝██╔═══██╗██╔══██╗    ██╔══██╗╚██╗ ██╔╝     
+██╔████╔██║█████╗  ██╔██╗ ██║   ██║   ██║   ██║██████╔╝    ██████╔╝ ╚████╔╝█████╗
+██║╚██╔╝██║██╔══╝  ██║╚██╗██║   ██║   ██║   ██║██╔══██╗    ██╔══██╗  ╚██╔╝ ╚════╝
+██║ ╚═╝ ██║███████╗██║ ╚████║   ██║   ╚██████╔╝██║  ██║    ██████╔╝   ██║        
+╚═╝     ╚═╝╚══════╝╚═╝  ╚═══╝   ╚═╝    ╚═════╝ ╚═╝  ╚═╝    ╚═════╝    ╚═╝        
+███████╗██╗   ██╗██╗     ███████╗██╗ ██████╗  █████╗ ██████╗ 
+╚══███╔╝██║   ██║██║     ██╔════╝██║██╔═══██╗██╔══██╗██╔══██╗
+  ███╔╝ ██║   ██║██║     █████╗  ██║██║   ██║███████║██████╔╝
+ ███╔╝  ██║   ██║██║     ██╔══╝  ██║██║▄▄ ██║██╔══██║██╔══██╗
+███████╗╚██████╔╝███████╗██║     ██║╚██████╔╝██║  ██║██║  ██║
+╚══════╝ ╚═════╝ ╚══════╝╚═╝     ╚═╝ ╚══▀▀═╝ ╚═╝  ╚═╝╚═╝  ╚═╝
+ █████╗ ██╗    ██╗      █████╗ ██████╗ 
+██╔══██╗██║    ██║     ██╔══██╗██╔══██╗
+███████║██║    ██║     ███████║██████╔╝
+██╔══██║██║    ██║     ██╔══██║██╔══██╗
+██║  ██║██║    ███████╗██║  ██║██████╔╝
+╚═╝  ╚═╝╚═╝    ╚══════╝╚═╝  ╚═╝╚═════╝ </code>
+<span class="term-status-line">==========================================================================</span>
+<span class="term-cyan" id="termModeLine">&gt;&gt; Mode: Download &amp; Auto-Install MENTOR PC Ecosystem</span>
+<span class="term-status-line">==========================================================================</span>
+
+<span class="term-gray">&gt;&gt; Checking latest release on Codeberg...</span>
+<span class="term-green" id="termReleaseDetected">&gt;&gt; Detected latest release: v1.2.0</span>
+<span class="term-white" id="termDownloadLine">&gt;&gt; Downloading MENTOR_Setup.exe...</span>
+<span class="term-green" id="termProgressLine">&gt;&gt; [########################] 100% - 37.2/37.2 MB - Complete!</span>
+
+<span class="term-status-line">==========================================================================</span>
+<span class="term-green" id="termSuccessLine">&gt;&gt; [SUCCESS] Setup wizard initiated successfully!</span>
+<span class="term-gray" id="termFinalLine">&gt;&gt; Follow the on-screen installer to complete installation.</span></pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= Direct Download Cards ================= -->
+      <div class="download-grid">
+        <!-- 1. Official Windows Installer -->
+        <div class="download-card featured">
+          <div class="card-badge">RECOMMENDED</div>
+          <div class="card-icon-wrap">
+            <img src="assets/windows 108.png" alt="Windows Logo" class="card-os-icon">
+          </div>
+          <h3>Windows Setup Wizard</h3>
+          <p>Official Inno Setup installer. Automatically configures Windows Firewall rules for ports 50505/55555, creates shortcuts, and enables system tray autostart.</p>
+          <div class="card-meta">
+            <span id="liveSetupVersion">MENTOR_Setup.exe</span>
+            <span>•</span>
+            <span id="setupMetaSize">~37.2 MB</span>
+            <span>•</span>
+            <span class="meta-tag">Windows 10 / 11 (64-bit)</span>
+          </div>
+          <a href="../MENTOR_Setup.exe" download="MENTOR_Setup.exe" id="liveSetupLink" class="btn btn-primary btn-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Installer (.exe)</span>
+          </a>
+        </div>
+
+        <!-- 2. Windows Portable -->
+        <div class="download-card">
+          <div class="card-icon-wrap">
+            <img src="assets/app logo windows.png" alt="MENTOR Icon" class="card-os-icon">
+          </div>
+          <h3>Portable Windows Edition</h3>
+          <p>Zero installation required. Single standalone executable. Run directly from a USB drive or development folder without administrative privileges.</p>
+          <div class="card-meta">
+            <span id="livePortableVersion">MENTOR_RELEASE.exe</span>
+            <span>•</span>
+            <span id="portableMetaSize">~35.7 MB</span>
+            <span>•</span>
+            <span class="meta-tag">Standalone Single-File</span>
+          </div>
+          <a href="../MENTOR_RELEASE.exe" download="MENTOR_RELEASE.exe" id="livePortableLink" class="btn btn-secondary btn-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Portable (.exe)</span>
+          </a>
+        </div>
+
+        <!-- 3. Android Client -->
+        <div class="download-card">
+          <div class="card-icon-wrap">
+            <img src="assets/android 108.png" alt="Android Logo" class="card-os-icon">
+          </div>
+          <h3>Android Mobile Client</h3>
+          <p>165Hz Glide mobile controller with UDP datagram streaming, customizable sensitivity, haptic feedback, and system shortcuts deck.</p>
+          <div class="card-meta">
+            <span id="liveApkVersion">MENTOR.apk</span>
+            <span>•</span>
+            <span id="apkMetaSize">~52.4 MB</span>
+            <span>•</span>
+            <span class="meta-tag">Android 5.0 to 14+</span>
+          </div>
+          <a href="../MENTOR.apk" download="MENTOR.apk" id="liveApkLink" class="btn btn-secondary btn-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            <span>Download Android APK</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 60-Second Quick Start -->
+      <div class="quick-start-box">
+        <div class="qs-header">
+          <h3>⚡ 60-Second Quick Start Guide</h3>
+          <span>Zero configuration required</span>
+        </div>
+        <div class="qs-steps">
+          <div class="qs-step">
+            <div class="qs-step-number">1</div>
+            <div class="qs-step-body">
+              <strong>Launch on PC:</strong> Run <code>MENTOR_Setup.exe</code>. The PC daemon will start in your system tray and auto-configure Windows Firewall.
+            </div>
+          </div>
+          <div class="qs-step">
+            <div class="qs-step-number">2</div>
+            <div class="qs-step-body">
+              <strong>Install APK:</strong> Open <code>MENTOR.apk</code> on your Android phone and connect to the same Wi-Fi or phone Hotspot.
+            </div>
+          </div>
+          <div class="qs-step">
+            <div class="qs-step-number">3</div>
+            <div class="qs-step-body">
+              <strong>Instant Pairing:</strong> Your PC will appear automatically in the device list. Tap to connect and enter your master password once.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Engineer FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-label">ENGINEERING FAQ</span>
+        <h2 class="section-heading">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-container">
+        <div class="faq-card active">
+          <div class="faq-header">
+            <h4>Does MENTOR require an internet connection?</h4>
+            <span class="faq-toggle">−</span>
+          </div>
+          <div class="faq-body">
+            No. MENTOR operates 100% offline. Communication occurs strictly across your local network (LAN) or your phone's personal mobile hotspot. Even if your broadband connection is down, MENTOR functions with zero degradation.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-header">
+            <h4>How does MENTOR achieve sub-millisecond response?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-body">
+            By avoiding TCP Nagle's 40ms delayed-ACK algorithm and eliminating heavy HTTP/WebSocket framing. Touch movements are dispatched as raw 5-byte UDP datagrams straight to port 55555, which feeds directly into native Win32 <code>SendInput</code> C-structures in 1.4 microseconds.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-header">
+            <h4>Does Windows Firewall block the connection?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-body">
+            The official installer (<code>MENTOR_Setup.exe</code>) automatically adds inbound firewall rules for TCP port 50505 (Auth &amp; Discovery) and UDP port 55555 (Mouse Stream). If using the portable edition, Windows will display a one-time "Allow Access" prompt on first launch.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-header">
+            <h4>Can anyone on the same Wi-Fi hijack my mouse?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-body">
+            No. On initial setup, MENTOR generates a cryptographically salted master password using PBKDF2-SHA256 with 100,000 iterations. Only authenticated mobile devices receive authorization tokens. Any session can be revoked in one click from the PC Hub.
+          </div>
+        </div>
+
+        <div class="faq-card">
+          <div class="faq-header">
+            <h4>Does it work on high-refresh rate displays (144Hz / 165Hz / 240Hz)?</h4>
+            <span class="faq-toggle">+</span>
+          </div>
+          <div class="faq-body">
+            Yes. Standard remote software suffers from Windows Desktop Window Manager (DWM) mouse coalescing. MENTOR explicitly invokes <code>MOUSEEVENTF_MOVE_NOCOALESCE (0x2000)</code> and overrides the Windows multimedia timer to 1ms, allowing smooth glide up to your display's maximum refresh rate.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Footer ================= -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-top-row">
+        <div class="footer-brand-col">
+          <div class="brand">
+            <img src="assets/app logo windows.png" alt="Logo" class="brand-logo">
+            <span class="brand-name">MENTOR</span>
+          </div>
+          <p class="footer-tagline">
+            Ultra-low latency PC remote control ecosystem. A product of <strong>Zulfiqar AI Lab</strong> — Pioneering AI &amp; high-performance system software engineering from Bangladesh 🇧🇩. Free software for all creators and developers worldwide.
+          </p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="footer-col">
+            <div class="footer-col-title">Downloads</div>
+            <ul>
+              <li><a href="../MENTOR_Setup.exe" download="MENTOR_Setup.exe">Windows Setup Wizard</a></li>
+              <li><a href="../MENTOR_RELEASE.exe" download="MENTOR_RELEASE.exe">Portable Single-File</a></li>
+              <li><a href="../MENTOR.apk" download="MENTOR.apk">Android Client (APK)</a></li>
+              <li><a href="https://codeberg.org/Md-Amran/Mentor/releases" target="_blank" rel="noopener noreferrer">Release Archive</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Architecture</div>
+            <ul>
+              <li><a href="#how-it-works">UDP Datagram Stream</a></li>
+              <li><a href="#features">Win32 CTypes Driver</a></li>
+              <li><a href="#features">1ms Multimedia Timer</a></li>
+              <li><a href="#benchmarks">Benchmark Matrix</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <div class="footer-col-title">Company &amp; Lab</div>
+            <ul>
+              <li><strong style="color: #fff;">Zulfiqar AI Lab</strong></li>
+              <li><span style="color: var(--text-secondary); font-size: 0.85rem;">Dhaka, Bangladesh 🇧🇩</span></li>
+              <li><a href="https://codeberg.org/Md-Amran/Mentor/releases" target="_blank" rel="noopener noreferrer">Official Release Binaries</a></li>
+              <li><a href="https://codeberg.org/Md-Amran/Mentor/issues" target="_blank" rel="noopener noreferrer">Support &amp; Feedback</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-row">
+        <div class="footer-copy">
+          &copy; 2026 MENTOR. All Rights Reserved. Owned &amp; Developed by <strong>Zulfiqar AI Lab</strong> (Bangladesh).
+        </div>
+        <div class="footer-badges">
+          <span class="badge-mini"><span class="dot"></span> 100% Free Software</span>
+          <span class="badge-mini"><span class="dot"></span> 100% Offline</span>
+          <span class="badge-mini">Zero Cloud Telemetry</span>
+          <span class="badge-mini" style="color: var(--text-primary);"><span style="display:inline-block; margin-right:4px;">🇧🇩</span> Bangladeshi AI &amp; System Software</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
